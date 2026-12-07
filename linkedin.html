@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yehuda Peretz – QA & Projects Manager</title>
+<meta name="description" content="20+ years building quality organizations. 50+ testers migrated QC to ADO in 3 months. 0 to 80% regression automation. Let’s talk.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yehuda Peretz – I build quality where it didn’t exist yet">
+<meta property="og:description" content="QA & Projects Manager · 20+ years · insurance, finance, healthcare, startups · AI-assisted testing">
+<meta property="og:image" content="https://yehudaperetz.github.io/mySite/assets/img/yehuda.png">
+<meta property="og:url" content="https://yehudaperetz.github.io/mySite/linkedin.html">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&subset=hebrew,latin" rel="stylesheet">
+<style>
+:root{--ink:#212121;--mut:#5d5d5d;--acc:#e8590c;--soft:#f5f3ee;--line:#e4e0d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.7 'Open Sans',system-ui,Arial,sans-serif;color:var(--ink)}
+.w{max-width:960px;margin:auto;padding:0 22px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.top img{height:34px;display:block}
+.lb{font:600 13px 'Open Sans',sans-serif;background:none;border:1px solid var(--ink);padding:6px 14px;cursor:pointer;color:var(--ink)}
+.hero{background:linear-gradient(110deg,rgba(255,255,255,.94),rgba(255,255,255,.6)),url(assets/img/hero.jpg) center/cover,var(--soft)}
+.hero .w{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:end}
+.hero .tx{padding:36px 0 56px;align-self:center}
+.kick{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:800;margin:16px 0}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:19px;color:var(--mut);max-width:540px;margin:0 0 24px}
+.btn{display:inline-block;padding:15px 36px;font:700 15px 'Open Sans',sans-serif;text-transform:uppercase;text-decoration:none;background:var(--acc);color:#fff;border:0;transition:box-shadow .25s,transform .25s}
+.btn:hover{box-shadow:0 10px 18px rgba(0,0,0,.2);transform:translateY(-2px)}
+.note{display:block;margin-top:10px;font-size:13px;color:var(--mut)}
+.ph img{display:block;width:100%;max-height:480px;object-fit:contain;object-position:bottom}
+section{padding:68px 0}h2{font-size:clamp(24px,4vw,32px);font-weight:800;text-transform:uppercase;margin:0 0 28px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.p{border-top:4px solid var(--acc);background:var(--soft);padding:26px}
+.p b{display:block;font-size:54px;font-weight:300;line-height:1;margin-bottom:8px}.p span{color:var(--mut);font-size:15px}
+.alt{background:var(--soft)}
+.h{background:#fff;border:1px solid var(--line);padding:22px}.h h3{margin:0 0 6px;font-size:18px}.h p{margin:0;color:var(--mut);font-size:15px}
+.cta{background:var(--ink);color:#fff;text-align:center}.cta h2{margin-bottom:12px}.cta p{color:#ccc;margin:0 0 26px}
+.cta .note{color:#aaa}.cta a.l{color:#fff}
+footer{background:#111;color:#aaa;text-align:center;padding:18px;font-size:13px}
+footer a{color:#ddd}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.ph{max-width:260px;margin:auto}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="w"><div class="top" style="grid-column:1/-1"><img src="assets/img/logo.png" alt="" onerror="this.remove()"><button class="lb" id="lb" type="button">עברית</button></div><div class="tx" id="tx"></div><div class="ph"><img src="assets/img/yehuda.png" alt="Yehuda Peretz" onerror="this.parentNode.remove()"></div></div></div>
+<main id="app"></main>
+<footer id="ft"></footer>
+<script>
+const MAIL="mailto:yudaperetz@gmail.com?subject=";
+const D={
+en:{dir:"ltr",lb:"עברית",
+kick:"QA & Projects Manager",h1:"I build <em>quality</em> where it didn’t exist yet.",
+lead:"20+ years leading QA in insurance, finance, healthcare and startups. I set up testing organizations, co-lead transformations and bring AI into how teams test.",
+cta:"Book an intro call",sub:"Free 20-minute conversation · reply within a day",subj:"Intro call – from LinkedIn",
+pT:"Results, not just titles",
+pr:[["50+","testers moved from QC to Azure DevOps in about 3 months – the entire testing function at Phoenix Insurance"],["0→80%","regression automation built from scratch at Weel, enabling CI/CD"],["13","testers managed across 8 development teams at Maccabi, through the Waterfall-to-Agile shift"]],
+hT:"How I can help",
+hl:[["Build or fix a QA function","From first process to a department – manual, automation, regression and production support."],["Lead the transition","Waterfall to Agile, tool migrations, CI/CD – planned, measured, finished."],["Bring AI into testing","Team training and reusable GitHub Copilot agents that raise quality and cut timelines."]],
+bT:"Worked in regulated, high-stakes environments",bS:"Insurance · Finance · Healthcare – Ministry of Finance and Capital Market quality controls, with risk managed end to end.",
+cT:"Let’s talk about your quality challenge.",cP:"Hiring a QA leader, or need one for a project? One short call is enough to see if we fit.",
+more:"Full background:",site:"my site",cv:"CV (PDF)",ft:"© 2026 Yehuda Peretz"},
+he:{dir:"rtl",lb:"English",
+kick:"מנהל בדיקות ופרויקטים",h1:"אני בונה <em>איכות</em> איפה שעוד לא הייתה.",
+lead:"מעל 20 שנה בהובלת QA בביטוח, פיננסים, בריאות וסטארט-אפים. מקים מערכי בדיקות, שותף בהובלת שינויים ומשלב AI בעבודת הצוותים.",
+cta:"קבעו שיחת היכרות",sub:"שיחה של 20 דקות ללא עלות · מענה תוך יום",subj:"שיחת היכרות – מ-LinkedIn",
+pT:"תוצאות, לא רק תארים",
+pr:[["50+","בודקים עברו מ-QC ל-Azure DevOps בכ-3 חודשים – כלל מערך הבדיקות בהפניקס"],["0→80%","כיסוי אוטומציה לרגרסיה שנבנה מאפס ב-Weel, למעבר ל-CI/CD"],["13","בודקים בניהול מול 8 צוותי פיתוח במכבי, במעבר מ-Waterfall ל-Agile"]],
+hT:"איך אפשר לעבוד יחד",
+hl:[["הקמה או תיקון של מערך QA","מהתהליך הראשון ועד מחלקה – ידני, אוטומציה, רגרסיה ותמיכה בייצור."],["הובלת מעבר","Waterfall ל-Agile, מעבר בין כלים, CI/CD – מתוכנן, מדיד ומושלם."],["שילוב AI בבדיקות","הכשרת צוותים וסוכנים לשימוש חוזר ב-GitHub Copilot לשיפור האיכות וקיצור לוחות זמנים."]],
+bT:"ניסיון בסביבות רגולטוריות ורגישות",bS:"ביטוח · פיננסים · בריאות – בקרות איכות לפי דרישות משרד האוצר ושוק ההון, וניהול סיכונים מקצה לקצה.",
+cT:"בואו נדבר על אתגר האיכות שלכם.",cP:"מגייסים מנהל QA, או צריכים אחד לפרויקט? שיחה קצרה מספיקה כדי לבדוק התאמה.",
+more:"הרקע המלא:",site:"האתר שלי",cv:"קורות חיים (PDF)",ft:"© 2026 יהודה פרץ"}};
+let L=(navigator.language||"").startsWith("he")?"he":"en";
+function render(){
+const d=D[L],e=document.documentElement;e.lang=L;e.dir=d.dir;document.getElementById("lb").textContent=d.lb;
+const href=MAIL+encodeURIComponent(d.subj);
+document.getElementById("tx").innerHTML=`<span class="kick">${d.kick}</span><h1>${d.h1}</h1><p class="lead">${d.lead}</p><a class="btn" href="${href}">${d.cta}</a><span class="note">${d.sub}</span>`;
+document.title="Yehuda Peretz – "+d.kick;
+document.getElementById("app").innerHTML=`
+<section><div class="w"><h2>${d.pT}</h2><div class="g">${d.pr.map(p=>`<div class="p"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div></div></section>
+<section class="alt"><div class="w"><h2>${d.hT}</h2><div class="g">${d.hl.map(h=>`<div class="h"><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join("")}</div></div></section>
+<section><div class="w"><h2>${d.bT}</h2><p style="color:var(--mut);max-width:680px;margin:0">${d.bS}</p></div></section>
+<section class="cta"><div class="w"><h2>${d.cT}</h2><p>${d.cP}</p><a class="btn" href="${href}">${d.cta}</a><span class="note">${d.more} <a class="l" href="index.html">${d.site}</a> · <a class="l" href="Yehuda%20Peretz%20CV's%20${L=="he"?"HE":"EN"}.pdf" download>${d.cv}</a></span></div></section>`;
+document.getElementById("ft").textContent=d.ft;}
+document.getElementById("lb").onclick=()=>{L=L=="he"?"en":"he";render()};
+render();
+</script>
+</body>
+</html>
