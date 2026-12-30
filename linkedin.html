@@ -46,17 +46,20 @@ section{padding:68px 0}h2{font-size:clamp(24px,4vw,32px);font-weight:800;text-tr
 .cta .note{color:#aaa}.cta a.l{color:#fff}
 footer{background:#111;color:#aaa;text-align:center;padding:18px;font-size:13px}
 footer a{color:#ddd}
+.me{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.me video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;mix-blend-mode:multiply;visibility:hidden}
+.me.on img{visibility:hidden}.me.on video{visibility:visible}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr}.ph{max-width:260px;margin:auto}}
 </style>
 </head>
 <body>
-<div class="hero"><div class="w"><div class="top" style="grid-column:1/-1"><img src="assets/img/logo.png" alt="" onerror="this.remove()"><button class="lb" id="lb" type="button">עברית</button></div><div class="tx" id="tx"></div><div class="ph"><img src="assets/img/yehuda.png" alt="Yehuda Peretz" onerror="this.parentNode.remove()"></div></div></div>
+<div class="hero"><div class="w"><div class="top" style="grid-column:1/-1"><img src="assets/img/logo.png" alt="" onerror="this.remove()"><button class="lb" id="lb" type="button">עברית</button></div><div class="tx" id="tx"></div><div class="ph"><button class="me" id="me" type="button"><img src="assets/img/yehuda.png" alt="Yehuda Peretz" onerror="this.closest('.ph').remove()"><video src="assets/video/call-me.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></button></div></div></div>
 <main id="app"></main>
 <footer id="ft"></footer>
 <script>
 const MAIL="mailto:yudaperetz@gmail.com?subject=";
 const D={
-en:{dir:"ltr",lb:"עברית",
+en:{dir:"ltr",lb:"עברית",vd:"Yehuda Peretz – Play a short video",
 kick:"Senior Manager – Technology, Projects & Digital Transformation",h1:"<em>Quality</em> isn’t found, It’s built.",
 lead:"20+ years in insurance, finance, healthcare and startups. I lead complex projects and organizational transformations, and build AI solutions that fit the business challenge.",
 cta:"Book an intro call",sub:"Free 20-minute conversation · reply within a day",subj:"Intro call – from LinkedIn",
@@ -69,7 +72,7 @@ xp:[["2026 – Present","Custom AI Solutions Development","Independent"],["2022 
 bT:"Worked in regulated, high-stakes environments",bS:"Insurance · Finance · Healthcare – Ministry of Finance and Capital Market quality controls, with risk managed end to end.",
 cT:"Let’s talk about your business challenge.",cP:"Hiring a senior manager, or need one for a project? One short call is enough to see if we fit.",
 more:"Full background:",site:"my site",cv:"CV (PDF)",ft:"© 2026 Yehuda Peretz"},
-he:{dir:"rtl",lb:"English",
+he:{dir:"rtl",lb:"English",vd:"יהודה פרץ – הפעלת סרטון קצר",
 kick:"מנהל בכיר בטכנולוגיה, פרויקטים וטרנספורמציה דיגיטלית",h1:"אני לא מחפש <em>איכות,</em> אני מייצר אותה.",
 lead:"מעל 20 שנות ניסיון בביטוח, פיננסים, בריאות וסטארט-אפים. מוביל פרויקטים מורכבים וטרנספורמציה ארגונית, ובונה פתרונות AI שמתאימים לאתגר העסקי.",
 cta:"קבעו שיחת היכרות",sub:"שיחה של 20 דקות ללא עלות · מענה תוך יום",subj:"שיחת היכרות – מ-LinkedIn",
@@ -83,8 +86,15 @@ bT:"ניסיון בסביבות רגולטוריות ורגישות",bS:"ביט�
 cT:"בואו נדבר על האתגר העסקי שלכם.",cP:"מגייסים מנהל בכיר, או צריכים אחד לפרויקט? שיחה קצרה מספיקה כדי לבדוק התאמה.",
 more:"הרקע המלא:",site:"האתר שלי",cv:"קורות חיים (PDF)",ft:"© 2026 יהודה פרץ"}};
 let L=(navigator.language||"").startsWith("he")?"he":"en";
+// Click the photo: play the short clip once, then return to the photo
+function callMe(){const b=document.getElementById("me"),v=b&&b.querySelector("video");if(!v)return;
+const off=()=>b.classList.remove("on");
+b.onclick=()=>{v.currentTime=0;v.play().catch(off)};
+v.onplaying=()=>b.classList.add("on");v.onended=v.onerror=off}
+callMe();
 function render(){
 const d=D[L],e=document.documentElement;e.lang=L;e.dir=d.dir;document.getElementById("lb").textContent=d.lb;
+const me=document.getElementById("me");if(me)me.title=me.ariaLabel=d.vd;
 const href=MAIL+encodeURIComponent(d.subj);
 document.getElementById("tx").innerHTML=`<span class="kick">${d.kick}</span><h1>${d.h1}</h1><p class="lead">${d.lead}</p><a class="btn" href="${href}">${d.cta}</a><span class="note">${d.sub}</span>`;
 document.title="Yehuda Peretz – "+d.kick;
