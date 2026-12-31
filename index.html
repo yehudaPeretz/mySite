@@ -39,10 +39,7 @@ h1{font-size:clamp(34px,6vw,62px);line-height:1.08;font-weight:800;margin:16px 0
 h1 em{font-style:normal;color:var(--acc)}
 .lead{font-size:19px;color:var(--mut);max-width:560px}
 .nm{font-weight:700;color:var(--ink)}
-.hero .ph img{display:block;width:100%;max-height:600px;object-fit:contain;object-position:bottom}
-.me{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
-.me video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;mix-blend-mode:multiply;visibility:hidden}
-.me.on img{visibility:hidden}.me.on video{visibility:visible}
+.hero .ph video{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;object-position:bottom;mix-blend-mode:multiply;pointer-events:none}
 .btn{display:inline-block;padding:13px 30px;font-weight:700;font-size:14px;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);margin:6px 8px 0 0;transition:box-shadow .25s,transform .25s}
 .btn:hover{box-shadow:0 10px 18px rgba(0,0,0,.18);transform:translateY(-2px)}
 .b1{background:var(--acc);border-color:var(--acc);color:#fff}.b2{background:var(--ink);color:#fff}
@@ -115,7 +112,7 @@ tT:"Toolbox",
 tg:[["AI",["GitHub Copilot","Claude","Copilot 365","Gemini","GPT","VS Code Agents"],1],["ALM & Test Management",["Azure DevOps","QC/ALM","TFS"]],["API & Automation",["Java","Selenium","Python","Postman"]],["Data & Systems",["SQL Server","PL/SQL","AS400","Mainframe","CRM Dynamics","CRM Siebel"]],["Cloud & Infrastructure",["Google","Microsoft","Docker","Datadog"]]],
 eT:"Beyond the desk",
 ed:[["Education","B.A. Behavioral Sciences (Organizational Psychology), Ariel University · Studies toward B.Sc. Technology Management, HIT"],["Courses","Test Automation (Java, Selenium) · Software Project Management, John Bryce · Web Master & Java · Trade Master"],["Reserve service","Major (res.), Deputy Commander of a Home Front Command unit – a commander’s calm under pressure"],["Languages","Hebrew (native), English (professional)"]],
-ctT:"Looking for a manager who builds, changes and learns fast?",ctS:"Let’s talk about your business challenge.",fn:"Name",fe:"Email",fm:"Message",fs:"Send",mn:"Menu",vd:"Play a short video",fw:"Sending…",fo:"Thank you! Your message was sent.",fx:"The message was not sent. Please use one of these instead:",fv:"Send by email",ft:"© 2026 Yehuda Peretz"},
+ctT:"Looking for a manager who builds, changes and learns fast?",ctS:"Let’s talk about your business challenge.",fn:"Name",fe:"Email",fm:"Message",fs:"Send",mn:"Menu",fw:"Sending…",fo:"Thank you! Your message was sent.",fx:"The message was not sent. Please use one of these instead:",fv:"Send by email",ft:"© 2026 Yehuda Peretz"},
 he:{dir:"rtl",lb:"English",nm:"יהודה פרץ",
 nav:[["impact","השפעה"],["do","מה אני עושה"],["projects","פרויקטים"],["journey","המסע"],["tools","כלים"],["contact","צור קשר"]],
 kick:"מנהל בכיר בטכנולוגיה, פרויקטים וטרנספורמציה דיגיטלית",
@@ -141,7 +138,7 @@ tT:"ארגז הכלים",
 tg:[["AI",["GitHub Copilot","Claude","Copilot 365","Gemini","GPT","VS Code Agents"],1],["ALM וניהול בדיקות",["Azure DevOps","QC/ALM","TFS"]],["API ואוטומציה",["Java","Selenium","Python","Postman"]],["נתונים ומערכות",["SQL Server","PL/SQL","AS400","Mainframe","CRM Dynamics","CRM Siebel"]],["Cloud ותשתיות",["Google","Microsoft","Docker","Datadog"]]],
 eT:"מעבר לשולחן העבודה",
 ed:[["השכלה","B.A. במדעי ההתנהגות (פסיכולוגיה ארגונית), אוניברסיטת אריאל · לימודים לקראת B.Sc. בניהול טכנולוגיות, HIT"],["קורסים","בדיקות אוטומציה (Java, Selenium) · ניהול פרויקטי תוכנה, ג׳ון ברייס · Web Master & Java · Trade Master"],["שירות מילואים","רס״ן, סגן מפקד יחידה בפיקוד העורף – קור רוח של מפקד תחת לחץ"],["שפות","עברית (שפת אם), אנגלית (רמה מקצועית)"]],
-ctT:"מחפשים מנהל שבונה, משנה ולומד מהר?",ctS:"בואו נדבר על האתגר העסקי שלכם.",fn:"שם",fe:"אימייל",fm:"הודעה",fs:"שליחה",mn:"תפריט",vd:"הפעלת סרטון קצר",fw:"שולח…",fo:"תודה! ההודעה נשלחה.",fx:"ההודעה לא נשלחה. אפשר לשלוח אותה בדרך אחרת:",fv:"שליחה במייל",ft:"© 2026 יהודה פרץ"}};
+ctT:"מחפשים מנהל שבונה, משנה ולומד מהר?",ctS:"בואו נדבר על האתגר העסקי שלכם.",fn:"שם",fe:"אימייל",fm:"הודעה",fs:"שליחה",mn:"תפריט",fw:"שולח…",fo:"תודה! ההודעה נשלחה.",fx:"ההודעה לא נשלחה. אפשר לשלוח אותה בדרך אחרת:",fv:"שליחה במייל",ft:"© 2026 יהודה פרץ"}};
 let L=(navigator.language||"").startsWith("he")?"he":"en";
 const $=s=>document.querySelector(s);
 function menu(o){$("#nav").classList.toggle("open",o);$("#mb").setAttribute("aria-expanded",o)}
@@ -149,11 +146,6 @@ $("#mb").onclick=()=>menu(!$("#nav").classList.contains("open"));
 $("#nav").onclick=e=>{if(e.target.closest("a"))menu(false)};
 document.addEventListener("keydown",e=>{if(e.key=="Escape")menu(false)});
 document.addEventListener("click",e=>{if(!e.target.closest("header.nv"))menu(false)});
-// Click the photo: play the short clip once, then return to the photo
-function callMe(){const b=document.getElementById("me"),v=b&&b.querySelector("video");if(!v)return;
-const off=()=>b.classList.remove("on");
-b.onclick=()=>{v.currentTime=0;v.play().catch(off)};
-v.onplaying=()=>b.classList.add("on");v.onended=v.onerror=off}
 function render(){
 const d=D[L],de=document.documentElement;de.lang=L;de.dir=d.dir;document.title=d.nm+" – "+d.kick;
 $("#lb").textContent=d.lb;$("#nav").innerHTML=d.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");$("#ft").textContent=d.ft;$("#mb").setAttribute("aria-label",d.mn);menu(false);
@@ -162,7 +154,7 @@ $("#app").innerHTML=`
 <div class="lead"><span class="nm">${d.nm}</span> — ${d.lead}</div>
 <div style="margin-top:22px"><a class="btn b1" href="#contact">${d.c1}</a><a class="btn b2" href="${CV[L]}" download target="_blank">${d.c2}</a></div>
 <div class="tags">${d.tags.map(t=>`<span>${t}</span>`).join("")}</div></div>
-<div class="ph"><button class="me" id="me" type="button" title="${d.vd}" aria-label="${d.nm} – ${d.vd}"><img src="assets/img/yehuda.png" alt="${d.nm}" onerror="this.closest('.ph').remove()"><video src="assets/video/call-me.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></button></div></div></div>
+<div class="ph"><video id="me" src="assets/video/call-me.mp4" poster="assets/video/call-me-poster.jpg" width="832" height="720" autoplay loop muted playsinline role="img" aria-label="${d.nm}"></video></div></div></div>
 <div class="band" id="impact"><div class="w g">${d.st.map(s=>`<div class="rv"><b><u style="text-decoration:none" data-n="${s[0]}">0</u><i>${s[1]}</i></b><span>${s[2]}</span></div>`).join("")}</div></div>
 <section class="alt"><div class="w"><h2>${d.trT}</h2><p class="sub">${d.trS}</p><div class="g3 tr">${d.tr.map(t=>`<div class="c rv"><div class="f">${t[1]}</div><div class="a">${t[0]}</div><p>${t[2]}</p></div>`).join("")}</div></div></section>
 <section id="do"><div class="w"><h2>${d.doT}</h2><p class="sub">${d.doS}</p><div class="g3">${d.dv.map((s,i)=>`<div class="c rv"><img class="ic" src="assets/img/${["front-end","back-end","consultancy"][i]||"back-end"}.svg" alt="" onerror="this.remove()"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div></div></section>
@@ -174,7 +166,7 @@ $("#app").innerHTML=`
 <form id="cf"><input name="n" placeholder="${d.fn}" aria-label="${d.fn}" required><input name="e" type="email" placeholder="${d.fe}" aria-label="${d.fe}" required><textarea name="m" rows="4" placeholder="${d.fm}" aria-label="${d.fm}" required></textarea><div class="hp" aria-hidden="true"><input name="h" tabindex="-1" autocomplete="off"></div><button class="btn b1" type="submit" style="justify-self:start;cursor:pointer;font-family:inherit">${d.fs}</button><p class="fs" id="fs" role="status"></p></form>
 <a class="btn" href="mailto:yudaperetz@gmail.com">yudaperetz@gmail.com</a><a class="btn" href="tel:+972505928532" dir="ltr">050-592-8532</a><a class="btn" href="https://il.linkedin.com/in/yehudaperetz/" target="_blank" rel="noopener">LinkedIn</a></div></section>
 <a class="wa" href="https://wa.me/972505928532" target="_blank" rel="noopener">WhatsApp</a>`;
-callMe();
+const v=$("#me");v.muted=true;v.play().catch(()=>{});
 $("#cf").onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button"),o=$("#fs");if(f.h.value)return;
 const sj=(L=="he"?"פנייה מהאתר – ":"Website enquiry – ")+f.n.value,tx=f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")";
 b.disabled=true;b.textContent=d.fw;o.textContent="";
